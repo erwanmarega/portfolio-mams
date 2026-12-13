@@ -39,37 +39,41 @@ useSectionAnimation(root, (mm) => {
           class="group-data-stacked/stack:sticky group-data-stacked/stack:top-28 group-data-stacked/stack:pb-[18vh] group-data-stacked/stack:last:pb-0"
         >
           <article
-            class="origin-top grid gap-8 overflow-hidden rounded-3xl border border-line bg-surface p-5 md:grid-cols-2 md:items-center md:gap-12 md:p-10"
+            class="origin-top overflow-hidden rounded-3xl border border-line bg-surface p-5 md:p-10"
           >
-            <div class="overflow-hidden rounded-2xl border border-primary/40">
-              <img
-                :src="podcast.image.src"
-                :width="podcast.image.width"
-                :height="podcast.image.height"
-                :alt="podcast.image.alt"
-                loading="lazy"
-                decoding="async"
-                class="block h-auto w-full"
-              />
-            </div>
-            <div>
-              <h3 class="font-display text-4xl leading-none font-bold tracking-tighter md:text-6xl">
-                {{ podcast.title }}
-              </h3>
-              <p class="mt-6 max-w-md text-lg text-muted">{{ podcast.description }}</p>
-              <a
-                :href="podcast.link.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="group/link mt-8 inline-flex items-center gap-2 text-lg font-medium text-primary-soft hover:text-fg"
-              >
-                <span class="link-underline">{{ podcast.link.label }}</span>
-                <span
-                  aria-hidden="true"
-                  class="transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
-                  >↗</span
+            <div v-tilt="3" class="grid gap-8 md:grid-cols-2 md:items-center md:gap-12">
+              <div class="overflow-hidden rounded-2xl border border-primary/40">
+                <img
+                  :src="podcast.image.src"
+                  :width="podcast.image.width"
+                  :height="podcast.image.height"
+                  :alt="podcast.image.alt"
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full"
+                />
+              </div>
+              <div>
+                <h3
+                  class="font-display text-4xl leading-none font-bold tracking-tighter md:text-6xl"
                 >
-              </a>
+                  {{ podcast.title }}
+                </h3>
+                <p class="mt-6 max-w-md text-lg text-muted">{{ podcast.description }}</p>
+                <a
+                  :href="podcast.link.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group/link mt-8 inline-flex items-center gap-2 text-lg font-medium text-primary-soft hover:text-fg"
+                >
+                  <span class="link-underline">{{ podcast.link.label }}</span>
+                  <span
+                    aria-hidden="true"
+                    class="transition-transform group-hover/link:translate-x-1 group-hover/link:-translate-y-1"
+                    >↗</span
+                  >
+                </a>
+              </div>
             </div>
           </article>
         </li>

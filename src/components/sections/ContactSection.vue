@@ -36,9 +36,10 @@ useSectionAnimation(root, (mm) => {
       <SectionHeading id="contact-title" number="06" title="Contact" />
 
       <a
+        v-magnetic="0.1"
         data-contact
         :href="`mailto:${profile.email}`"
-        class="link-underline block font-display text-[clamp(1.5rem,5vw,5rem)] leading-[1.05] font-bold tracking-tighter text-fg"
+        class="link-underline block w-fit max-w-full font-display text-[clamp(1.5rem,5vw,5rem)] leading-[1.05] font-bold tracking-tighter text-fg"
       >
         {{ emailUser }}<wbr />@{{ emailDomain }}
       </a>
@@ -56,11 +57,12 @@ useSectionAnimation(root, (mm) => {
                 >{{ social.label }}
                 <span class="ml-2 text-base font-normal text-muted">{{ social.handle }}</span></span
               >
-              <span
-                aria-hidden="true"
-                class="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                >↗</span
-              >
+              <span v-magnetic.parent="0.3" class="inline-block" aria-hidden="true">
+                <span
+                  class="inline-block transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
+                  >↗</span
+                >
+              </span>
             </a>
           </li>
         </ul>

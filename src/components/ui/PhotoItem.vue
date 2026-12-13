@@ -9,7 +9,9 @@ defineEmits(['open'])
 
 <template>
   <button
+    v-tilt
     type="button"
+    data-cursor="Voir"
     class="group block overflow-hidden rounded-2xl border border-primary/40 bg-surface transition-colors hover:border-accent"
     :class="fit === 'cover' ? 'h-full w-full' : 'w-full'"
     :aria-label="`Agrandir la photo : ${image.alt}`"

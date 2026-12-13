@@ -105,10 +105,11 @@ useSectionAnimation(root, (mm) => {
 
         <div class="md:col-span-6 md:col-start-7">
           <a
+            v-tilt
             :href="label.channel.url"
             target="_blank"
             rel="noopener noreferrer"
-            class="group block overflow-hidden rounded-2xl border border-primary/40 bg-surface shadow-xl shadow-primary/10 transition-all duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-primary/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+            class="group block overflow-hidden rounded-2xl border border-primary/40 bg-surface shadow-xl shadow-primary/10 transition-[translate,border-color,box-shadow] duration-500 hover:-translate-y-2 hover:border-accent hover:shadow-primary/40 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
             <img
               :src="label.channel.image.src"

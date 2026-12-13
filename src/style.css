@@ -180,3 +180,11 @@ html.lenis body {
     transform: translateX(6px);
   }
 }
+
+.spotlight {
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    rgb(124 58 237 / 0.1),
+    transparent 70%
+  );
+}

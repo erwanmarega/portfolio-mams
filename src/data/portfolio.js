@@ -202,6 +202,22 @@ export const photoSeries = {
   },
 }
 
+const videoAsset = (file) => `${import.meta.env.BASE_URL}videos/${file}`
+
+export const featuredClip = {
+  eyebrow: 'Nouveau',
+  title: 'Dernier tournage',
+  description: 'Un clip tourné dans une salle de billard, sous lumière bleue.',
+  duration: '1:31',
+  src: videoAsset('clip-billard.mp4'),
+  teaser: videoAsset('clip-billard-teaser.mp4'),
+  ambient: videoAsset('clip-billard-ambient.mp4'),
+  poster: videoAsset('clip-billard-poster.jpg'),
+  width: 1080,
+  height: 1920,
+  label: 'Clip tourné dans une salle de billard, sous lumière bleue',
+}
+
 export const videos = [
   { title: 'Vidéo 1', ...video('v1') },
   { title: 'Vidéo 2', ...video('v2') },

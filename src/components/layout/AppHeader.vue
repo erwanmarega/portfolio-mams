@@ -88,8 +88,9 @@ onBeforeUnmount(() => {
           <ul class="flex gap-8">
             <li v-for="link in navLinks" :key="link.hash">
               <RouterLink
+                v-magnetic="0.2"
                 :to="`/${link.hash}`"
-                class="text-sm text-muted transition-colors hover:text-fg"
+                class="inline-block text-sm text-muted transition-colors hover:text-fg"
                 @click="onNavClick($event, link.hash)"
               >
                 {{ link.label }}
