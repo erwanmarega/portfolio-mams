@@ -46,16 +46,22 @@ useSectionAnimation(root, (mm) => {
   >
     <div class="mx-auto w-full max-w-7xl px-6 md:px-10">
       <PhotoSeriesHeading :title="title" :intro="intro" />
+      <p
+        class="-mt-4 mb-6 flex items-center gap-2 text-sm text-muted group-data-pinned/pin:hidden md:-mt-6"
+      >
+        <span>{{ images.length }} photos · Faites glisser pour voir la suite</span>
+        <span class="swipe-hint text-primary-soft" aria-hidden="true">→</span>
+      </p>
     </div>
     <ul
       ref="track"
-      class="flex snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 group-data-pinned/pin:w-max group-data-pinned/pin:snap-none group-data-pinned/pin:overflow-visible group-data-pinned/pin:px-10 md:gap-8"
+      class="flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-4 group-data-pinned/pin:w-max group-data-pinned/pin:snap-none group-data-pinned/pin:overflow-visible group-data-pinned/pin:px-10 md:scroll-px-10 md:gap-8 md:px-10"
     >
       <li
         v-for="(image, i) in images"
         :key="image.src"
-        class="h-[60vh] shrink-0 snap-center md:h-[62vh]"
-        :style="{ aspectRatio: `${image.width} / ${image.height}` }"
+        class="aspect-4/5 w-[78vw] max-w-sm shrink-0 snap-start overflow-hidden rounded-2xl md:aspect-(--ratio) md:h-[62vh] md:w-auto md:max-w-none"
+        :style="{ '--ratio': `${image.width} / ${image.height}` }"
       >
         <PhotoItem :image="image" fit="cover" @open="emit('open', offset + i, $event)" />
       </li>

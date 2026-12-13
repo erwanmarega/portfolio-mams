@@ -160,3 +160,23 @@ html.lenis body {
     clip-path: inset(54% 10% 8% 52% round 20px);
   }
 }
+
+.swipe-hint {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swipe-hint {
+    animation: swipe-nudge 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes swipe-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(6px);
+  }
+}
